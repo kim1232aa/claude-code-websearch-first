@@ -1,0 +1,7 @@
+{
+  "name": "websearch-first-local",
+  "owner": { "name": "local" },
+  "plugins": [
+    { "name": "websearch-first", "source": "./" }
+  ]
+}

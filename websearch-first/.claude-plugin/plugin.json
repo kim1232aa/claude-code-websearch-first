@@ -1,0 +1,6 @@
+{
+  "name": "websearch-first",
+  "version": "0.1.0",
+  "description": "可配置的 Claude Code 网络搜索前置门禁",
+  "types": "./types/index.d.ts"
+}

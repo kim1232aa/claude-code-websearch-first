@@ -1,0 +1,13 @@
+{
+  "name": "claude-code-websearch-first",
+  "owner": { "name": "kim1232aa" },
+  "metadata": {
+    "description": "Claude Code plugin that requires relevant web research before tool use."
+  },
+  "plugins": [
+    {
+      "name": "websearch-first",
+      "source": "./websearch-first"
+    }
+  ]
+}
