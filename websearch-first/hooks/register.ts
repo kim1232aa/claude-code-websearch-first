@@ -7,13 +7,13 @@ export const MODES: readonly Mode[] = ['off', 'soft', 'session', 'prompt', 'stri
 
 const PLUGIN_NAME = 'websearch-first' as const
 const COMMAND_NAME = 'websearch-first' as const
-const DEFAULT_MODE: Mode = 'session'
+const DEFAULT_MODE: Mode = 'soft'
 const SAFE_MODE: Mode = 'strict'
 const MODE_KEY = 'mode'
 const SESSION_STATE = { plugin: 'websearch-first', key: 'session' } as const
-const SEARCH_GUIDANCE = '网络搜索必须围绕当前用户最新问题：提取核心目标、对象、技术名词、版本和约束来生成具体查询；可以翻译或使用同义词，但不要为了完成搜索而随机搜索无关的技术、框架或官方文档。搜索结果必须能直接帮助回答当前问题。'
-const REMINDER = `请先完成一次网络搜索。${SEARCH_GUIDANCE} 原生 WebSearch 或 Web Search MCP 工具都可以。`
-const TOOL_DENY = `${PLUGIN_NAME}: 当前模式要求先完成网络搜索。${SEARCH_GUIDANCE} 请先调用 WebSearch 或 websearch MCP 工具。`
+const SOFT_REMINDER = '如果这个问题需要最新或外部信息，建议先搜索网络；不需要就直接回答。'
+const REMINDER = '请先完成一次和当前问题相关的网络搜索。'
+const TOOL_DENY = `${PLUGIN_NAME}: 请先完成一次和当前问题相关的网络搜索（WebSearch 或 websearch MCP 工具）。`
 const USAGE = `用法：/websearch-first mode <${MODES.join('|')}> 或 /websearch-first status`
 
 export function isMode(value: unknown): value is Mode {
@@ -209,7 +209,7 @@ export const register: Register = on => {
     }
 
     if (isUserPrompt && (state.mode === 'soft' || state.mode === 'prompt' || state.mode === 'strict')) {
-      return next({ ...e, context: [...((e as any).context ?? []), REMINDER] })
+      return next({ ...e, context: [...((e as any).context ?? []), state.mode === 'soft' ? SOFT_REMINDER : REMINDER] })
     }
 
     return next(e)
